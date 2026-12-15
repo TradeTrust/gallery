@@ -1,3 +1,10 @@
+# Only main's own deploy is production. The branch context also applies when develop is a site's production branch.
+[context.develop.environment]
+  VITE_APP_ENV = "development"
+
+[context.deploy-preview.environment]
+  VITE_APP_ENV = "development"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -6,9 +13,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # CORS configuration for TradeTrust integration
-    Access-Control-Allow-Origin = "https://ref.tradetrust.io"
-    
+    # Access-Control-Allow-Origin is not here: it differs per environment, so vite.config.ts writes it to dist/_headers
+
     # Clickjacking protection
     X-Frame-Options = "DENY"
     

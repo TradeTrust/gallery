@@ -3,6 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle } from '@/dialog';
 import { Button } from '@/button';
 import { SelectedStatus } from '../../types/types';
+import { hosts } from '../../lib/hosts';
 
 export const QRCodeDialog = ({ status, onClose }: { status: SelectedStatus; onClose: () => void }) => (
   <Dialog open={!!status}>
@@ -36,7 +37,7 @@ export const QRCodeDialog = ({ status, onClose }: { status: SelectedStatus; onCl
         />
       </div>
       <p className="mt-4 text-sm text-gray-600">
-        Scan this QR code to verify this document on <strong>ref.tradetrust.io</strong>
+        Scan this QR code to verify this document on <strong>{hosts.website}</strong>
       </p>
       <div className="-mx-6 h-px bg-gray-200" />
       <DialogClose asChild>
