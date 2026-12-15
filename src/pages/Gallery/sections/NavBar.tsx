@@ -2,11 +2,12 @@ import React, { JSX } from 'react';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/navigation-menu';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react';
 import { MenuIcon } from 'lucide-react';
+import { hosts } from '../../../lib/hosts';
 
 const navItems = [
   { label: 'TradeTrust Website', href: 'https://www.tradetrust.io/' },
-  { label: 'Verifier', href: 'https://ref.tradetrust.io/' },
-  { label: 'Creator', href: 'https://ref.tradetrust.io/creator' },
+  { label: 'Verifier', href: `https://${hosts.website}/` },
+  { label: 'Creator', href: `https://${hosts.website}/creator` },
 ];
 
 export const NavBar = (): JSX.Element => {

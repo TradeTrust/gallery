@@ -5,6 +5,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import { Separator } from '@/separator';
 import { StatusProps } from '../../types/types';
 import { sendGAEvent } from '../../lib/gtmService';
+import { toLink } from '../../lib/hosts';
 
 export const DocumentStatus = ({ id, title, statuses, selectedSchema, onStatusClick }: StatusProps) => {
   const filteredStatuses = statuses.filter((status) => status.url[selectedSchema] !== '');
@@ -29,7 +30,7 @@ export const DocumentStatus = ({ id, title, statuses, selectedSchema, onStatusCl
                             document_qr_status: status.label,
                           });
                           onStatusClick({
-                            url: status.url[selectedSchema],
+                            url: toLink(status.url[selectedSchema]),
                             documentId: id,
                             label: status.label,
                             documentTitle: title,
@@ -46,7 +47,7 @@ export const DocumentStatus = ({ id, title, statuses, selectedSchema, onStatusCl
                   <img className="self-stretch" alt="Padded frame" src="/padded-frame.svg" />
 
                   <a
-                    href={status.url[selectedSchema]}
+                    href={toLink(status.url[selectedSchema])}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-w-[180px] items-center p-2 flex-1 justify-between rounded-lg"

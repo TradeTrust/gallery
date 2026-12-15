@@ -1,4 +1,5 @@
 import React, { JSX } from 'react';
+import { hosts } from '../../../lib/hosts';
 
 export const ShowcaseHeader = (): JSX.Element => {
   return (
@@ -21,7 +22,7 @@ export const ShowcaseHeader = (): JSX.Element => {
 
         <p className="paragraph text-sm sm:text-base leading-relaxed sm:leading-7 max-w-prose mx-auto">
           Browse our showcase of TradeTrust-supported documents, featuring both Verifiable Documents and Electronic
-          Transfer Records. Each document demonstrates our QR-code capability, linking directly to ref.tradetrust.io for
+          Transfer Records. Each document demonstrates our QR-code capability, linking directly to {hosts.website} for
           seamless verification.
         </p>
       </div>
